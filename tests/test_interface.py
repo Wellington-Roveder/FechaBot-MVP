@@ -10,9 +10,12 @@ class InterfaceTests(unittest.TestCase):
 
     def test_validar_data_aceita_apenas_mes_e_dia_com_dois_digitos(self):
         self.assertTrue(self.app.validar_data("28/04"))
+        self.assertTrue(self.app.validar_data("29/02"))
         self.assertFalse(self.app.validar_data("28/4"))
         self.assertFalse(self.app.validar_data("2024/04"))
         self.assertFalse(self.app.validar_data("28-04"))
+        self.assertFalse(self.app.validar_data("31/04"))
+        self.assertFalse(self.app.validar_data("32/01"))
 
     def test_validar_itens_aceita_lista_e_vazio(self):
         self.assertEqual(self.app.validar_itens("pollo:3, mix:4, 1/2 fit:6"), (True, ""))

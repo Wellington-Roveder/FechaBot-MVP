@@ -1,6 +1,7 @@
 import os
 import re
 import tkinter as tk
+from datetime import datetime
 from reader.excel_reader import ExcelReader
 from tkinter import filedialog as fd
 from tkinter import messagebox
@@ -214,7 +215,14 @@ class APP:
    
 
     def validar_data(self, data):
-        return bool(re.fullmatch(r'^\d{2}/\d{2}$', data))
+        if not re.fullmatch(r"\d{2}/\d{2}", data):
+            return False
+
+        try:
+            datetime.strptime(f"{data}/2000", "%d/%m/%Y")
+        except ValueError:
+            return False
+        return True
 
     def validar_itens(self, texto):
         if not texto.strip():
